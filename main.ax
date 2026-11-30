@@ -1,0 +1,5 @@
+// Axiom - AI-Native Language
+
+intent "Hello World" {
+give("Hello, Axiom!");
+}

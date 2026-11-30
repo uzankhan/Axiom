@@ -1,46 +1,48 @@
-# Axiom Programming Language
+# Axiom
 
-Axiom is a next-generation, AI-native programming language designed for deterministic intent execution, verifiable capability manifests, and cryptographic intent ledgers.
+Axiom is an experimental programming language with a Rust command-line
+interpreter and a VS Code syntax-highlighting extension.
 
-## Features
-- **AI-Native Constructs**: Native language primitives for AI inference (`infer`), explainable reasoning (`why`), and zero-trust capability permissions (`requires`).
-- **Cryptographic Intent Ledger**: Every execution step is cryptographically bound into an immutable Merkle hash chain.
-- **Robust Tooling**: Professional CLI (`axiom run`, `axiom init`) and VS Code syntax highlighting.
+## Requirements
 
-## Example Code (`main.ax`)
-```axiom
-intent "Hello World" requires "/sys/ai:read" {
-    let greeting = "Hello, Axiom!";
-    give(greeting);
-    infer("Summarize the system status");
-}
+- Rust and Cargo
+
+## Build and run
+
+```powershell
+cargo build --release
+cargo run -- run main.ax
 ```
 
-## VS Code Extension Packaging & Publishing
+The sample program in `main.ax` prints `Hello, Axiom!`. To create a starter
+program in the current directory, run `cargo run -- init`.
 
-To package and publish this VS Code extension to the marketplace, follow these exact commands:
+Other useful commands:
 
-1. **Install `vsce` (Visual Studio Code Extension Manager)**:
-   ```bash
-   npm install -g @vscode/vsce
-   ```
+```powershell
+cargo run -- --help
+cargo run -- new my-project
+cargo run -- xerith
+cargo run -- parse
+cargo run -- manifest
+cargo test --locked
+```
 
-2. **Login to Azure DevOps / Visual Studio Marketplace**:
-   Create a Personal Access Token (PAT) with `Marketplace (acquire, manage)` scopes from your Azure DevOps profile, then run:
-   ```bash
-   vsce login axiom-lang
-   ```
+The `xerith`, `parse`, and `manifest` commands operate on `main.ax`.
 
-3. **Package the Extension (`.vsix`)**:
-   ```bash
-   vsce package
-   ```
-   This generates `axiom-language-0.1.0.vsix` in your workspace, which can be installed locally via:
-   ```bash
-   code --install-extension axiom-language-0.1.0.vsix
-   ```
+## VS Code extension
 
-4. **Publish to the VS Code Marketplace**:
-   ```bash
-   vsce publish
-   ```
+The `axiom-vscode-extension` directory contains the language configuration,
+syntax grammar, and packaging metadata for `.ax` files. Open that directory
+as a VS Code extension project or package it with `vsce`.
+
+## AI calls and runtime safety
+
+The `infer` and `why` language functions call the Groq API and require
+`GROQ_API_KEY` in the environment. Axiom programs can also access environment
+variables, read and write files, and execute shell commands. The interpreter
+does not sandbox programs; only run code you trust.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE).

@@ -23,12 +23,12 @@ jobs:
             asset_name: axiom-macos
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Build
-      run: cargo build --release
-    - name: Upload Release
-      uses: softprops/action-gh-release@v1
-      with:
-        files: target/release/${{ matrix.artifact_name }}
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@v4
+      - name: Build
+        run: cargo build --release
+      - name: Upload Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: target/release/${{ matrix.artifact_name }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

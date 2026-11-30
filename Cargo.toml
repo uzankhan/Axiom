@@ -1,0 +1,21 @@
+[package]
+name = "axiom"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.4", features = ["derive"] }
+colored = "2.0"
+futures = "0.3"
+libp2p = { version = "0.53", features = ["tokio", "quic", "noise", "yamux", "mdns", "gossipsub"] }
+tokio = { version = "1.36", features = ["full"] }
+sha2 = "0.10.8"
+hex = "0.4.3"
+reqwest = { version = "0.11", features = ["json"] }
+serde_json = "1.0"
+rand = "0.8"
+chrono = "0.4"
+base64 = "0.22"
+regex = "1.10"
+uuid = { version = "1.10", features = ["v4"] }
+sysinfo = "0.33"
