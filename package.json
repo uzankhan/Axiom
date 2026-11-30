@@ -1,0 +1,35 @@
+{
+  "name": "axiom-language",
+  "displayName": "Axiom Language Support",
+  "description": "AI-native programming language syntax highlighting and snippets for Axiom (.ax)",
+  "version": "0.1.0",
+  "publisher": "publisher",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "axiom",
+        "aliases": ["Axiom", "axiom"],
+        "extensions": [".ax"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./images/axiom-icon.png",
+          "dark": "./images/axiom-icon.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "axiom",
+        "scopeName": "source.ax",
+        "path": "./syntaxes/axiom.tmLanguage.json"
+      }
+    ]
+  }
+}
+
