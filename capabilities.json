@@ -1,0 +1,5 @@
+{
+    "DataProcessor": ["/db/users:read"],
+    "SecureVoting": ["/db/votes:write"],
+    "AI_Test": []
+}
